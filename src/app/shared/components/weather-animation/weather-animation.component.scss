@@ -1,0 +1,182 @@
+/* ======================
+   CONTENEDOR PRINCIPAL
+   ====================== */
+
+.weather-animation-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.rain-container,
+.snow-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ======================
+   🌧️ GOTAS DE LLUVIA SVG
+   ====================== */
+
+.rain__drop {
+  animation-delay: calc(var(--d) * 1s);
+  animation-duration: calc(var(--a) * 1s);
+  animation-iteration-count: infinite;
+  animation-name: drop;
+  animation-timing-function: linear;
+  height: 30px;
+  width: 5px;
+  left: calc(var(--x) * 1%);
+  position: absolute;
+  top: calc((var(--y) + 50) * -1px);
+  opacity: 0;
+
+  path {
+    fill: #a1c6cc;
+    opacity: var(--o);
+    transform: scaleY(calc(var(--s) * 1.5));
+  }
+}
+
+@keyframes drop {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(100vh);
+  }
+}
+
+/* Lluvia de tormenta (más intensa y rápida) */
+.rain-container.storm {
+  .rain__drop {
+    height: 40px; // Gotas más largas
+    
+    path {
+      fill: #7a97b8;
+      opacity: calc(var(--o) * 1.2);
+      transform: scaleY(calc(var(--s) * 2));
+    }
+  }
+}
+
+/* ======================
+   ❄️ COPOS DE NIEVE SVG
+   ====================== */
+
+.snow__flake {
+  animation-delay: calc(var(--d) * 1s);
+  animation-duration: calc(var(--a) * 1s);
+  animation-iteration-count: infinite;
+  animation-name: snowfall;
+  animation-timing-function: ease-in-out;
+  left: calc(var(--x) * 1%);
+  position: absolute;
+  top: calc((var(--y) + 20) * -1px);
+  opacity: 0;
+  filter: blur(0.5px);
+
+  circle,
+  line {
+    opacity: var(--o);
+  }
+}
+
+@keyframes snowfall {
+  0% {
+    opacity: 0;
+    transform: translateY(0) translateX(0) rotate(0deg);
+  }
+  10% {
+    opacity: 1;
+  }
+  25% {
+    transform: translateY(25vh) translateX(calc(var(--sway) * 0.5px)) rotate(90deg);
+  }
+  50% {
+    transform: translateY(50vh) translateX(calc(var(--sway) * 1px)) rotate(180deg);
+  }
+  75% {
+    transform: translateY(75vh) translateX(calc(var(--sway) * 0.5px)) rotate(270deg);
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(100vh) translateX(0) rotate(360deg);
+  }
+}
+
+/* ======================
+   OPTIMIZACIONES GPU
+   ====================== */
+
+.rain__drop,
+.snow__flake {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* ======================
+   RESPONSIVE
+   ====================== */
+
+@media (max-width: 768px) {
+  // Reducir cantidad de partículas en móviles para mejor rendimiento
+  .rain__drop:nth-child(n+150),
+  .snow__flake:nth-child(n+80) {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .rain__drop:nth-child(n+100),
+  .snow__flake:nth-child(n+50) {
+    display: none;
+  }
+}
+
+/* ======================
+   EFECTOS ADICIONALES
+   ====================== */
+
+// Salpicaduras en el suelo (opcional)
+.rain-container::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to bottom, rgba(161, 198, 204, 0.3), transparent);
+  animation: splash 0.5s ease-in-out infinite;
+}
+
+@keyframes splash {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+

@@ -1,0 +1,110 @@
+<div class="about-container">
+  <header class="about-header">
+    <h1>📚 Acerca del Proyecto</h1>
+    <p>Aplicación de consulta climática con arquitectura profesional</p>
+  </header>
+
+  <section class="section">
+    <h2>🎯 Descripción</h2>
+    <p>
+      <strong>ClimaGlobal</strong> es una aplicación web desarrollada con <strong>Angular 19</strong> 
+      que permite consultar el clima actual y el pronóstico de cualquier ciudad del mundo utilizando 
+      la API de <strong>OpenWeatherMap</strong>.
+    </p>
+    <p>
+      El proyecto fue diseñado siguiendo las mejores prácticas de desarrollo frontend, implementando 
+      múltiples patrones de diseño y estructuras de datos eficientes.
+    </p>
+  </section>
+
+  <section class="section">
+    <h2>🛠️ Tecnologías</h2>
+    <div class="tech-grid">
+      @for (tech of technologies; track tech.name) {
+        <div class="tech-card">
+          <div class="tech-icon">{{ tech.icon }}</div>
+          <h3>{{ tech.name }}</h3>
+          <p>{{ tech.description }}</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>🏗️ Patrones de Diseño</h2>
+    <div class="patterns-list">
+      @for (pattern of patterns; track pattern) {
+        <div class="pattern-item">
+          <span class="checkmark">✅</span>
+          <span>{{ pattern }}</span>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>📊 Estructuras de Datos</h2>
+    <div class="structures-list">
+      @for (structure of structures; track structure) {
+        <div class="structure-item">
+          <span class="bullet">▪</span>
+          <span>{{ structure }}</span>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>✨ Características Principales</h2>
+    <ul class="features-list">
+      <li>🔹 <strong>Signals</strong> - Estado reactivo moderno de Angular 19</li>
+      <li>🔹 <strong>OnPush Change Detection</strong> - Optimización de rendimiento</li>
+      <li>🔹 <strong>Standalone Components</strong> - Sin módulos NgModule</li>
+      <li>🔹 <strong>Lazy Loading</strong> - Carga diferida de componentes</li>
+      <li>🔹 <strong>HTTP Interceptors</strong> - Logging y manejo de errores centralizado</li>
+      <li>🔹 <strong>Caché inteligente</strong> - Reducción de peticiones con TTL</li>
+      <li>🔹 <strong>Pipes personalizados</strong> - Transformación de datos</li>
+      <li>🔹 <strong>Accesibilidad</strong> - ARIA labels y navegación por teclado</li>
+      <li>🔹 <strong>Responsive Design</strong> - Adaptable a todos los dispositivos</li>
+      <li>🔹 <strong>TypeScript estricto</strong> - Tipado fuerte sin any</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>📁 Arquitectura del Proyecto</h2>
+    <div class="architecture-diagram">
+      <pre><code>
+src/
+├── app/
+│   ├── core/                  # Módulo core
+│   │   ├── models/           # Interfaces y tipos
+│   │   ├── services/         # Servicios singleton
+│   │   ├── interceptors/     # HTTP interceptors
+│   │   └── constants/        # Constantes globales
+│   ├── features/             # Componentes de funcionalidad
+│   │   ├── home/
+│   │   ├── city-weather/
+│   │   ├── climate-simulator/
+│   │   └── about/
+│   └── shared/               # Componentes compartidos
+│       └── pipes/            # Pipes reutilizables
+└── environments/             # Configuración por entorno
+      </code></pre>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>👨‍💻 Autor</h2>
+    <p>
+      Proyecto desarrollado como demostración de habilidades en Angular, 
+      patrones de diseño y arquitectura de software frontend.
+    </p>
+  </section>
+
+  <div class="back-home-container">
+    <a routerLink="/home" class="back-button">
+      ⬅️ Volver al Inicio
+    </a>
+  </div>
+</div>
+

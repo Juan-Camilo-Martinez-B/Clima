@@ -1,0 +1,141 @@
+<!-- Contenedor para efectos climáticos visuales -->
+<div class="weather-effects" aria-hidden="true"></div>
+
+<!-- Animaciones SVG avanzadas -->
+@if (weatherData(); as weather) {
+  @if (weather.condition === 'Rain' || weather.condition === 'Drizzle') {
+    <app-weather-animation type="rain"></app-weather-animation>
+  } @else if (weather.condition === 'Thunderstorm') {
+    <app-weather-animation type="storm"></app-weather-animation>
+  } @else if (weather.condition === 'Snow') {
+    <app-weather-animation type="snow"></app-weather-animation>
+  }
+}
+
+<div class="weather-container">
+  <!-- Campo de búsqueda -->
+  <div class="search-container">
+    <input 
+      [ngModel]="city()"
+      (ngModelChange)="city.set($event)"
+      (keydown.enter)="getWeather()" 
+      placeholder="Ej: Madrid, Londres, Tokio"
+      class="search-input"
+      [attr.aria-label]="'Buscar ciudad para consultar el clima'"
+      [attr.aria-invalid]="hasError()"
+      [disabled]="loading()"
+      type="text"
+      autocomplete="off"
+    >
+    <button 
+      (click)="getWeather()" 
+      class="search-button"
+      [disabled]="loading() || !city().trim()"
+      [attr.aria-busy]="loading()"
+      type="button"
+    >
+      {{ loading() ? 'Buscando...' : '🔍 Buscar' }}
+    </button>
+    
+    @if (hasWeatherData()) {
+      <button 
+        (click)="clearSearch()" 
+        class="clear-button"
+        type="button"
+        aria-label="Limpiar búsqueda"
+      >
+        ✖ Limpiar
+      </button>
+    }
+  </div>
+
+  <!-- Resultados actuales -->
+  @if (weatherData(); as weather) {
+    <div class="weather-results" role="region" aria-label="Resultados del clima">
+      <div class="location">
+        <h2>{{ weather.cityName }}, {{ weather.country }}</h2>
+        <p class="description">{{ weather.description }}</p>
+      </div>
+
+      <div class="main-info">
+        <img 
+          [src]="getWeatherIconUrl(weather.icon)" 
+          [alt]="'Icono del clima: ' + weather.description"
+          class="weather-icon"
+          loading="lazy"
+        >
+        <div class="temperature">
+          {{ weather.temperature | temperature }}
+        </div>
+      </div>
+
+      <div class="details">
+        <div class="detail-item">
+          <span class="detail-label">🌡️ Sensación</span>
+          <span class="detail-value">{{ weather.feelsLike | temperature }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">💧 Humedad</span>
+          <span class="detail-value">{{ weather.humidity }}%</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">🌬️ Viento</span>
+          <span class="detail-value">{{ weather.windSpeed }} km/h</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">🔽 Presión</span>
+          <span class="detail-value">{{ weather.pressure }} hPa</span>
+        </div>
+      </div>
+
+      <!-- Sección de pronóstico -->
+      @if (hasForecast()) {
+        <div class="forecast-section">
+          <h3>Próximas horas</h3>
+          <div class="forecast-grid">
+            @for (item of forecastData(); track item.dateTime) {
+              <div class="forecast-item">
+                <div class="forecast-time">{{ item.dateTime | weatherDate:'time' }}</div>
+                <img 
+                  [src]="getWeatherIconUrl(item.icon)" 
+                  [alt]="item.description"
+                  class="forecast-icon"
+                  loading="lazy"
+                >
+                <div class="forecast-temp">{{ item.temperature | temperature }}</div>
+                <div class="forecast-description">{{ item.description }}</div>
+                @if (item.precipitation > 0) {
+                  <div class="forecast-precipitation">💧 {{ item.precipitation }}%</div>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Mensajes de error -->
+  @if (hasError()) {
+    <div class="error-message" role="alert" aria-live="polite">
+      <span class="error-icon">⚠️</span>
+      <span>{{ errorMessage() }}</span>
+    </div>
+  }
+
+  <!-- Estado de carga -->
+  @if (loading()) {
+    <div class="loading-spinner" role="status" aria-live="polite">
+      <div class="spinner"></div>
+      <span>Cargando datos del clima...</span>
+    </div>
+  }
+
+  <!-- Botón de volver al home -->
+  <div class="back-home-container">
+    <a routerLink="/home" class="back-home-button">
+      ⬅️ Volver al Inicio
+    </a>
+  </div>
+</div>
+

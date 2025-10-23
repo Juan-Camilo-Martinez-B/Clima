@@ -1,0 +1,7 @@
+// Estilos del componente raíz
+// Los estilos globales están en src/styles.scss
+
+:host {
+  display: block;
+  min-height: 100vh;
+}

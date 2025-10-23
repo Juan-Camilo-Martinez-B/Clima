@@ -1,1 +1,484 @@
-/* You can add global styles to this file, and also import other style files */
+@use 'bootstrap' as *;
+
+/* ======================
+   🎨 VARIABLES GLOBALES
+   ====================== */
+
+:root {
+  // Colores principales
+  --primary-color: #4a90e2;
+  --primary-dark: #357abd;
+  --secondary-color: #f093fb;
+  --accent-color: #667eea;
+  
+  // Colores de texto
+  --text-primary: #2c3e50;
+  --text-secondary: #7f8c8d;
+  --text-light: #ecf0f1;
+  
+  // Fondos
+  --bg-light: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.95);
+  --bg-overlay: rgba(0, 0, 0, 0.5);
+  
+  // Sombras
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.15);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.2);
+  --shadow-xl: 0 12px 48px rgba(0, 0, 0, 0.25);
+  
+  // Bordes
+  --border-radius: 12px;
+  --border-radius-lg: 16px;
+  
+  // Transiciones
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+}
+
+/* ======================
+   🌐 ESTILOS GLOBALES
+   ====================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  transition: background 1s ease-in-out, color var(--transition-normal);
+  position: relative;
+  min-height: 100vh;
+  line-height: 1.6;
+
+  &.sunny {
+    background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+    color: var(--text-primary);
+  }
+
+  &.cloudy {
+    background: linear-gradient(135deg, #bdc3c7 0%, #2c3e50 100%);
+    color: var(--text-light);
+  }
+
+  &.rainy {
+    background: linear-gradient(135deg, #4b79a1 0%, #283e51 100%);
+    color: var(--text-light);
+  }
+
+  &.stormy {
+    background: linear-gradient(135deg, #2c3e50 0%, #000000 100%);
+    color: var(--text-light);
+  }
+
+  &.snowy {
+    background: linear-gradient(135deg, #e6f2ff 0%, #b8daff 100%);
+    color: var(--text-primary);
+  }
+
+  &.default-weather {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: var(--text-light);
+  }
+}
+
+/* Tipografía mejorada */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+  color: inherit;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
+
+p {
+  margin: 0 0 1rem 0;
+  color: inherit;
+}
+
+/* Links mejorados */
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: all var(--transition-fast);
+  
+  &:hover {
+    color: var(--primary-dark);
+    text-decoration: none;
+  }
+}
+
+/* Botones base mejorados */
+button, .btn {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--border-radius);
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  box-shadow: var(--shadow-sm);
+  
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+  
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+/* Inputs mejorados */
+input, select, textarea {
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid rgba(0, 0, 0, 0.1);
+  border-radius: var(--border-radius);
+  transition: all var(--transition-normal);
+  background: var(--bg-light);
+  
+  &:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+  }
+}
+
+/* Contenedor principal */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* Cards mejoradas */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--border-radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(10px);
+  transition: all var(--transition-normal);
+  
+  &:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+  }
+}
+
+/* ======================
+   🌦️ EFECTOS CLIMÁTICOS
+   ====================== */
+
+.weather-effects {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+
+/* ☀️ SOLEADO */
+.sunny .weather-effects::before {
+  content: "";
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, #ffd700 0%, #ffed4e 40%, transparent 70%);
+  border-radius: 50%;
+  animation: sun-pulse 4s ease-in-out infinite;
+  box-shadow: 
+    0 0 80px rgba(255, 215, 0, 0.7),
+    0 0 150px rgba(255, 215, 0, 0.5),
+    0 0 220px rgba(255, 215, 0, 0.3);
+}
+
+@keyframes sun-pulse {
+  0%, 100% { 
+    transform: translateX(-50%) scale(1);
+    opacity: 0.9;
+  }
+  50% { 
+    transform: translateX(-50%) scale(1.15);
+    opacity: 1;
+  }
+}
+
+.sunny .weather-effects::after {
+  content: "";
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 350px;
+  height: 350px;
+  background: 
+    linear-gradient(0deg, transparent 48%, rgba(255, 215, 0, 0.4) 50%, transparent 52%),
+    linear-gradient(45deg, transparent 48%, rgba(255, 215, 0, 0.4) 50%, transparent 52%),
+    linear-gradient(90deg, transparent 48%, rgba(255, 215, 0, 0.4) 50%, transparent 52%),
+    linear-gradient(135deg, transparent 48%, rgba(255, 215, 0, 0.4) 50%, transparent 52%);
+  animation: sun-rays-rotate 25s linear infinite, sparkle 4s ease-in-out infinite;
+}
+
+@keyframes sun-rays-rotate {
+  from { transform: translateX(-50%) rotate(0deg); }
+  to { transform: translateX(-50%) rotate(360deg); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.7; }
+}
+
+/* 🌥️ NUBLADO */
+.cloudy .weather-effects {
+  background: 
+    radial-gradient(ellipse at 20% 30%, rgba(255, 255, 255, 0.9) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(189, 195, 199, 0.8) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 60%, rgba(255, 255, 255, 0.7) 0%, transparent 50%),
+    radial-gradient(ellipse at 30% 80%, rgba(189, 195, 199, 0.8) 0%, transparent 50%);
+  animation: clouds-drift 35s ease-in-out infinite alternate;
+}
+
+@keyframes clouds-drift {
+  0% { 
+    background-position: 0% 0%, 100% 0%, 50% 50%, 0% 100%;
+  }
+  100% { 
+    background-position: 100% 10%, 0% 20%, 100% 60%, 50% 90%;
+  }
+}
+
+.cloudy .weather-effects::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  background: 
+    radial-gradient(ellipse at 10% 10%, rgba(255, 255, 255, 0.6) 0%, transparent 30%),
+    radial-gradient(ellipse at 60% 40%, rgba(255, 255, 255, 0.5) 0%, transparent 35%),
+    radial-gradient(ellipse at 90% 70%, rgba(255, 255, 255, 0.6) 0%, transparent 30%);
+  animation: clouds-move 45s linear infinite;
+}
+
+@keyframes clouds-move {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* 🌧️ LLUVIA */
+.rainy .weather-effects::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 35%;
+  background: 
+    radial-gradient(ellipse at 30% 50%, rgba(44, 62, 80, 0.9) 0%, transparent 55%),
+    radial-gradient(ellipse at 70% 30%, rgba(52, 73, 94, 0.85) 0%, transparent 55%);
+  animation: rain-clouds 10s ease-in-out infinite alternate;
+}
+
+@keyframes rain-clouds {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; }
+}
+
+/* ⛈️ TORMENTA */
+.stormy .weather-effects::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 45%;
+  background: 
+    radial-gradient(ellipse at 20% 40%, rgba(0, 0, 0, 0.9) 0%, transparent 65%),
+    radial-gradient(ellipse at 80% 30%, rgba(20, 20, 20, 0.95) 0%, transparent 65%),
+    radial-gradient(ellipse at 50% 60%, rgba(10, 10, 10, 0.85) 0%, transparent 65%);
+  animation: storm-clouds 4s ease-in-out infinite alternate;
+}
+
+@keyframes storm-clouds {
+  0%, 100% { opacity: 0.95; }
+  50% { opacity: 1; }
+}
+
+.stormy .weather-effects::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    linear-gradient(180deg, transparent 0%, transparent 20%, rgba(255, 255, 255, 0.95) 21%, transparent 22%),
+    linear-gradient(175deg, transparent 0%, transparent 25%, rgba(200, 230, 255, 0.9) 26%, transparent 27%),
+    linear-gradient(185deg, transparent 0%, transparent 30%, rgba(255, 255, 255, 0.8) 31%, transparent 32%);
+  background-size: 4px 100%, 5px 100%, 3px 100%;
+  background-position: 30% 0, 60% 0, 80% 0;
+  background-repeat: no-repeat;
+  animation: lightning-strike 5s ease-in-out infinite;
+  opacity: 0;
+}
+
+@keyframes lightning-strike {
+  0%, 20%, 40%, 60%, 80%, 100% { 
+    opacity: 0;
+  }
+  5%, 25% { 
+    opacity: 1;
+    background-position: 30% 0, 60% 0, 80% 0;
+  }
+  10%, 30% { 
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+    background-position: 50% 0, 70% 0, 20% 0;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.stormy {
+  animation: lightning-flash 5s ease-in-out infinite;
+}
+
+@keyframes lightning-flash {
+  0%, 20%, 40%, 60%, 80%, 100% { 
+    filter: brightness(1);
+  }
+  5%, 25%, 45% { 
+    filter: brightness(1.6);
+  }
+  10%, 30%, 50% { 
+    filter: brightness(1);
+  }
+}
+
+/* ❄️ NIEVE */
+.snowy .weather-effects::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.4) 0%, transparent 40%),
+    radial-gradient(ellipse at 70% 40%, rgba(255, 255, 255, 0.3) 0%, transparent 40%);
+  animation: snow-glow 8s ease-in-out infinite alternate;
+}
+
+@keyframes snow-glow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 0.9; }
+}
+
+/* 🌤️ DEFAULT */
+.default-weather .weather-effects {
+  background: 
+    radial-gradient(ellipse at 30% 40%, rgba(116, 235, 213, 0.4) 0%, transparent 55%),
+    radial-gradient(ellipse at 70% 60%, rgba(172, 182, 229, 0.4) 0%, transparent 55%);
+  animation: default-gradient 12s ease-in-out infinite alternate;
+}
+
+@keyframes default-gradient {
+  0% { 
+    background-position: 0% 0%, 100% 100%;
+  }
+  100% { 
+    background-position: 100% 100%, 0% 0%;
+  }
+}
+
+/* ======================
+   🎯 OPTIMIZACIONES
+   ====================== */
+
+.weather-effects,
+.weather-effects::before,
+.weather-effects::after {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* ======================
+   📱 RESPONSIVE
+   ====================== */
+
+@media (max-width: 768px) {
+  :root {
+    font-size: 14px;
+  }
+  
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.75rem; }
+  h3 { font-size: 1.5rem; }
+  
+  .container {
+    padding: 1rem;
+  }
+  
+  .card {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 1.75rem; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.25rem; }
+}
+
+/* ======================
+   🎨 UTILIDADES
+   ====================== */
+
+.text-center { text-align: center; }
+.text-shadow { text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2); }
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 5px;
+  
+  &:hover {
+    background: rgba(0, 0, 0, 0.5);
+  }
+}

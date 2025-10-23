@@ -1,0 +1,97 @@
+<!-- Contenedor de efectos visuales del clima -->
+<div class="weather-effects" aria-hidden="true"></div>
+
+<!-- Animaciones SVG avanzadas - solo cuando están activas -->
+@if (animationActive() && selectedWeather() === 'rainy') {
+  <app-weather-animation type="rain" [active]="true"></app-weather-animation>
+} @else if (animationActive() && selectedWeather() === 'stormy') {
+  <app-weather-animation type="storm" [active]="true"></app-weather-animation>
+} @else if (animationActive() && selectedWeather() === 'snowy') {
+  <app-weather-animation type="snow" [active]="true"></app-weather-animation>
+}
+
+<!-- Contenido principal del simulador -->
+<div class="simulator-container">
+  <header class="simulator-header">
+    <h1>🌦️ Simulador de Clima</h1>
+    <p>Experimenta diferentes condiciones climáticas con efectos visuales</p>
+  </header>
+
+  <div class="simulator-content">
+    <div class="select-container">
+      <label for="weather-select">Selecciona el clima:</label>
+      <select 
+        id="weather-select"
+        [ngModel]="selectedWeather()"
+        (ngModelChange)="selectedWeather.set($event)"
+        class="weather-select"
+        aria-label="Seleccionar condición climática"
+      >
+        @for (option of weatherOptions; track option.theme) {
+          <option [value]="option.theme">
+            {{ option.icon }} {{ option.description }}
+          </option>
+        }
+      </select>
+    </div>
+
+    <div class="preview-card">
+      <div class="preview-icon">
+        {{ getThemeIcon(selectedWeather()) }}
+      </div>
+      <div class="preview-info">
+        <h3>Vista previa</h3>
+        <p>{{ getThemeDescription(selectedWeather()) }}</p>
+      </div>
+    </div>
+
+    <div class="button-group">
+      <button 
+        (click)="applySimulation()" 
+        class="apply-button"
+        [disabled]="isSimulating()"
+        [class.simulating]="isSimulating()"
+        type="button"
+      >
+        @if (isSimulating()) {
+          <span class="spinner"></span>
+          Aplicando...
+        } @else {
+          ✨ Aplicar simulación
+        }
+      </button>
+
+      <button 
+        class="clear-button" 
+        (click)="clearEffects()"
+        type="button"
+      >
+        🧹 Limpiar efectos
+      </button>
+    </div>
+
+    @if (currentTheme(); as theme) {
+      <div class="info-box">
+        <p>
+          <strong>Tema actual:</strong> {{ getThemeDescription(theme) }}
+        </p>
+        <p class="info-text">
+          Los efectos visuales se aplican a toda la página, simulando diferentes 
+          condiciones atmosféricas con gradientes y animaciones.
+        </p>
+      </div>
+    }
+  </div>
+
+  <!-- Botón para volver al inicio -->
+  <div class="back-home-container">
+    <button 
+      class="back-button" 
+      (click)="goHome()"
+      type="button"
+    >
+      ⬅️ Volver al Inicio
+    </button>
+  </div>
+</div>
+

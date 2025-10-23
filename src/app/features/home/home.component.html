@@ -1,0 +1,64 @@
+<div class="home-container">
+  <header class="hero-section">
+    <h1 class="title">ClimaGlobal 🌍</h1>
+    <p class="subtitle">Explora el clima en tiempo real de cualquier ciudad del mundo</p>
+  </header>
+
+  <main class="content">
+    <div class="card info-card">
+      <div class="card-content">
+        <h2>¿Qué es ClimaGlobal?</h2>
+        <p>
+          Una aplicación desarrollada con <strong>Angular 19</strong> que te permite consultar 
+          condiciones meteorológicas actuales usando datos de 
+          <strong>OpenWeatherMap API</strong>. Diseñada con las mejores prácticas y 
+          patrones de diseño profesionales.
+        </p>
+      </div>
+      <div class="weather-icon" aria-hidden="true">
+        ⛅
+      </div>
+    </div>
+
+    <div class="features">
+      @for (feature of features; track feature.icon) {
+        <div class="feature-card">
+          <div class="icon" aria-hidden="true">{{ feature.icon }}</div>
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.description }}</p>
+        </div>
+      }
+    </div>
+
+    <div class="button-group">
+      <a 
+        routerLink="/weather" 
+        class="cta-button"
+        aria-label="Ir a consultar el clima de ciudades"
+      >
+        Comenzar a explorar ➔
+      </a>
+      <a 
+        routerLink="/simulator" 
+        class="cta-button secondary"
+        aria-label="Ir al simulador visual de clima"
+      >
+        Simulador de clima ⚙️
+      </a>
+    </div>
+
+    <div class="info-section">
+      <h3>Características técnicas</h3>
+      <ul>
+        <li>✅ Arquitectura basada en servicios y patrones de diseño</li>
+        <li>✅ Signals para estado reactivo</li>
+        <li>✅ OnPush Change Detection</li>
+        <li>✅ Caché inteligente con TTL</li>
+        <li>✅ Manejo robusto de errores</li>
+        <li>✅ Accesibilidad (ARIA labels)</li>
+        <li>✅ Responsive design</li>
+      </ul>
+    </div>
+  </main>
+</div>
+
